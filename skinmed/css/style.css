@@ -1,0 +1,642 @@
+@charset "utf-8";
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+/* reset */
+* {margin: 0;padding: 0; box-sizing: border-box;}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, tbody, tfoot, thead, tr, th, td{margin:0;padding:0;}
+h1, h2, h3, h4, h5, h6 {font-weight: 700; font-size: inherit;}
+a {color: inherit; text-decoration: inherit;}
+img {vertical-align: middle;}
+a img {border: none;}
+li {list-style: none;}
+address, em, i {font-style: normal;}
+a:focus {outline: none}
+button:focus {outline: none}
+
+/* layout */
+body {font-weight: bold; font-size: 15px; font-family: 'Pretendard'}
+.wrap { margin: 0 auto; overflow: hidden;}
+.mo {display: none;}
+.inner {width: 85%; margin: 0 auto;}
+
+/* 공통요소 */
+em.color {color: #c30d23;}
+
+/*  우측 하단 위로 올라가는 버튼  */
+.scrollTop {position: fixed; right: 40px; bottom: 50px; z-index: 999999; display: flex; justify-content: space-between; align-items: center;}
+.scrollTop .scrollTopBtn {background: url(../img/scrollTop.png) no-repeat center; background-size: contain; /* 이미지 크기를 버튼에 맞게 조정 */ width: 80px; height: 80px; display: block; border: none; cursor: pointer; transition: opacity 0.3s; opacity: 0;}
+.scrollTop .scrollTopBtn.show {opacity: 1; /* 스크롤 시 버튼이 보이도록 */}
+
+
+/* 기본 header 스타일 */
+header {width: 100%; position: fixed; z-index: 20; color: #fff; transition: all 0.3s;}
+header:before {content: ''; top: 0; left: 0; width: 100%; height: 0; background: #fff; z-index: -1; position: absolute; transition: all 0.3s;}
+
+header.on {color: #000;}
+header.on:before {height: 100%;}
+
+/* 스크롤 내릴 떄 헤더 사라지게 하는 거 */
+header.hide {transform: translateY(-100%); transition: all 0.3s;}
+
+/* innerHeader layout */
+header .innerHeader {margin: 35px 90px; display: flex; align-items: center;}
+header .innerHeader .logo {margin-right: 13%; width: 140px; height: 22px;}
+header .innerHeader .logo img {width: 100%; height: 100%;}
+header .innerHeader nav {display: flex; width: 100%;}
+
+/* gnb: 메인 메뉴 */
+header .innerHeader nav .gnb {display: flex; justify-content: space-between; width: 70%; margin-right: 15%;}
+header .innerHeader nav .gnb > li {position: relative;}
+header .innerHeader nav .gnb > li > a {color: #fff; padding: 20px 10px; display: block; transition: 0.3s;}
+header .innerHeader nav .gnb > li:nth-child(4) > a {color: #c30d23;}
+
+/* 스크롤 올릴 떄 헤더 on 상태 */
+header.on .innerHeader nav .gnb > li > a {color: #000;}
+header.on .innerHeader nav .gnb > li:nth-child(4) > a {color: #c30d23;}
+
+/* 서브 메뉴 */
+header .innerHeader nav .gnb li .inner {position: absolute; top: 100%; left: 0; background: #fff; width: 100%; text-align: center;}
+header .innerHeader nav .gnb li:hover .inner {display: block;}
+header .innerHeader nav .gnb li .inner li a {display: block; padding: 10px 15px; color: #000; transition: background 0.2s;}
+header .innerHeader nav .gnb li .inner li a:hover {background: #f5f5f5;}
+
+/* tnb */
+header .innerHeader .tnb {position: absolute; right: 20%; top: 55px;}
+
+/* tnb 언어 선택 */
+/* header .innerHeader .tnb li a {color: #fff; transition: color 0.3s; }
+header.on .innerHeader .tnb li a {color: #000;} */
+
+/* 헤더 전체에 호버 시 서브메뉴 모두 보여주기 */
+header:hover .gnb li .inner {opacity: 1; visibility: visible; transform: translateY(0);}
+/* 서브메뉴 기본 상태: 안 보이게 */
+header .gnb li .inner {display: block; opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s;}
+
+/* 헤더에 마우스 올리면 흰 배경 아래로 펼쳐지기 */
+header:hover::before {height: 340px; /* 서브메뉴 높이에 맞게 조절 가능 */}
+
+/* 헤더에 마우스 올라갔을 때 텍스트 색상 강제 변경 */
+header:hover .gnb > li > a {color: #000 !important;}
+/* 강조된 빨간 메뉴는 그대로 유지 */
+header:hover .gnb > li:nth-child(4) > a {color: #c30d23 !important;}
+/* 언어 선택 메뉴도 검정색으로 전환 */
+header:hover .tnb li a {color: #000 !important;}
+
+/* logo */
+/* 기본 로고 상태: 흰 로고 보이기, 검정 로고 숨기기 */
+.logo {position: relative; width: 140px; height: 22px;}
+.logo img {position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.5s;}
+
+/* 기본 상태: 흰 로고만 보임 */
+.logo img.logo-white {opacity: 1;z-index: 2;}
+.logo img.logo-black {opacity: 0; z-index: 1;}
+
+/* header에 마우스 올리거나 스크롤 내려서 .on 붙으면 → 블랙 로고 전환 */
+header.on .logo img.logo-white, header:hover .logo img.logo-white {opacity: 0;}
+header.on .logo img.logo-black, header:hover .logo img.logo-black {opacity: 1;}
+
+/* visual */
+.visual {color: #fff;}
+.visual ul {position: relative;}
+.visual ul li {height: 100vh; position: relative; background-color: #000; overflow: hidden;}
+.visual ul li img {position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;  transition: transform 3s;}
+
+.visual ul li .txt {position: absolute; left: 10%; top: 45%; transform: translateY(-50%);}
+.visual ul li .txt h3 {font-size: 90px; margin: 60px 0; line-height: 1.3;}
+.visual ul li .txt a {display: inline-block; font-size: 20px;}
+
+/* a */
+@keyframes slide-up {
+    0% {transform: translateY(30px); opacity: 0;}
+    50% {transform: translateY(30px); opacity: 0;}
+    100% {transform: translateY(0); opacity: 1;}
+}
+.visual ul li.slick-active .txt.motion a {animation-name: slide-up; animation-duration: 2.5s;}
+
+/* h3 */
+@keyframes splitting {
+    0% {transform: translateY(30px); opacity: 0;}
+    50% {transform: translateY(30px); opacity: 0;}
+    100% {transform: translateY(0); opacity: 1;}
+}
+.slick-active .splitting .char { display: inline-block;
+    animation: splitting 1s cubic-bezier(.25, 0, .25, 1) both;
+    animation-delay: calc(45ms * var(--char-index));
+}
+
+/* 활성 슬라이드에서 줌인 효과 */
+@keyframes scale {
+    0% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+.visual ul li.slick-active img {animation-name: scale; animation-duration: 5s; animation-direction: alternate;}
+.visual ul li.slick-active img:nth-child(2) {animation-name: scale; animation-duration: 5s;
+animation-direction: alternate;}
+.visual ul li.slick-active img:nth-child(3) {animation-name: scale; animation-duration: 5s; animation-direction: alternate;}
+.visual ul li.slick-active img:nth-child(4) {animation-name: scale; animation-duration: 5s; animation-direction: alternate;}
+
+/* banner */
+.banner {width: 100%; margin: 160px auto; display: flex; align-items: center; gap: 40px; opacity: 0; transform: translateY(30px); transition: opacity 0.5s ease, transform 0.5s;}
+.banner.active {animation: slide-up2 2.5s ease-out forwards, marquee 15s linear infinite; opacity: 1; transform: translateY(0);}
+.banner p {font-size: 250px; white-space: nowrap; position: relative; font-weight: normal;}
+.banner .dot {display: inline-block; width: 25px; height: 25px; border-radius: 50%; background-color: #c30d23; margin-left: 20px; position: relative; top: -2px;}
+.banner img {width: 130%; max-width: none; /* 이미지 크기 고정 */ height: auto;}
+
+@keyframes marquee {
+    0% {transform: translateX(0);}
+    100% {transform: translateX(-100%);}
+}
+
+@keyframes slide-up2 {
+    0% {transform: translateY(30px); opacity: 0;}
+    100% {transform: translateY(0); opacity: 1;}
+}
+
+/* con1 */
+.con1 .inner {position: relative;}
+.con1 .bottom {width: 100%; margin: 0 auto; padding: 40px 0; display: flex; }
+.con1 .bottom .left {margin-right: auto;}
+/* 게이지바 */
+.con1 .bottom:after {content: ''; width: 100%; height: 1px; background: #aaa; position: absolute; left: 0; top: -25px; animation: none;}
+
+@keyframes bar1 {
+    0% {width: 0;}
+    100% {width: 100%;}
+}
+.con1 .bottom.motion:after {animation: bar1 3s forwards; /* forwards: 애니메이션 마지막 상태 유지 */}
+
+/* 동동거리는 애니매이션 */
+@keyframes bounceY {
+    0% {top: 0;}
+    50% {top: 20px;}
+    100% {top: 0;}
+}
+/* 0%랑 100%랑 같아야 동동 거림*/
+.con1 .bottom .left span {display: block; width: 55px; position: absolute; top: 0; left: 0; animation: bounceY linear 1.9s 0s infinite; margin: 20px 0;}
+
+.con1 .bottom .left span img {width: 100%;}
+
+.con1 .inner .bottom .right {display: flex; justify-content: space-between; gap: 50px;}
+.con1 .bottom .right {opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease;}
+.con1 .bottom .right span {color: #c30d23; font-size: 20px;}
+.con1 .bottom .right h2 {font-size: 28px; line-height: 40px; margin-bottom: 100px; white-space: normal;}
+
+.con1 h3 {width: 80%; margin: 100px auto ; font-size: 38px; opacity: 0; transform: translateY(30px); transition: opacity 1s ease;}
+
+.con1.on, .con3.on {opacity: 1; transform: translateY(0);}
+
+@keyframes slide-up3 {
+    0% {transform: translateY(30px); opacity: 0;}
+    100% {transform: translateY(0); opacity: 1;}
+}
+.con1 .bottom .right.on {animation: slide-up3 1s ease forwards;}
+.con1 h3.on {animation: slide-up3 1.5s ease forwards;}
+
+/* content */
+.contents {width: 100%; height: 95vh; background: #f3f3f3; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; opacity: 0;}
+.contents .inner {width: 85%;}
+.contents .inner .top {display: flex; justify-content: space-between; flex-wrap: wrap;}
+.contents .inner .top .left {width: 40%; height: 340px; margin: 90px 0; position: relative;}
+.contents .inner .top .left .num {font-size: 170px; color: rgba(223, 223, 223, 0.7); font-weight: normal; }
+.contents .inner .top .left .title {position: absolute; left: 10%; top: 40%; width: 90%;}
+.contents .inner .top .left .title h3 {font-size: 35px; margin-bottom: 40px; letter-spacing: -0.8px; }
+.contents .inner .top .left .title p {font-size: 15.5px; line-height: 30px; letter-spacing: -1px;}
+
+.contents .inner .top .left .title.animate {animation: slide-up5 0.6s ease forwards;}
+
+.contents .inner .top .right {height: 690px; margin: 85px 0; width: 40%;}
+.contents .inner .top .right img {height: 100%;}
+
+.contents .inner .bottom {width: 40%; height: 180px; position: absolute; top: 65%; left: 8%;}
+.contents .inner .bottom ul {display: flex; justify-content: space-between;}
+
+.contents .inner .bottom ul li {font-size: 18px; width: 210px; padding-right: 20px; cursor: pointer;  transition: all 0.3s; opacity: 0.5; position: relative; letter-spacing: -0.8px;}
+.contents .inner .bottom ul li::before {content: ''; position: absolute; width: 10px; height: 10px; top: 5px; left: 5px; background: #c30d23; border-radius: 50%; transition: all 0.3s; opacity: 0;}
+
+
+.contents .inner .bottom ul li.active {opacity: 1; color: #000;}
+.contents .inner .bottom ul li.active:before {opacity: 1; transform: scale(1);}
+
+.contents .inner .bottom ul li P {font-size: 22px; margin-bottom: 35px; border-bottom: 1px solid #000; padding: 35px 0; font-weight: bold;}
+.contents .inner .bottom ul li span  {font-size: 16px; color: #000;}
+
+@keyframes slide-up4 {
+    0% {transform: translateY(30px); opacity: 0;}
+    100% {transform: translateY(0); opacity: 1;}
+}
+.contents.on {animation: slide-up4 0.8s ease forwards;}
+
+/* con2 */
+.con2 {padding: 70px}
+.con2 .inner {width: 89%; margin: 0 auto;}
+.con2 .inner .header {width: 100%; margin: 50px 0; display: flex; transform: translateY(30px); transition: opacity 1s ease; opacity: 0;}
+.con2 .inner .header span {color: #c30d23; font-size: 22px; margin-right: 90px;}
+.con2 .inner .header h2 {font-size: 40px; line-height: 60px; margin-bottom: 100px; letter-spacing: -5px;}
+
+@keyframes slide-up5 {
+  0% {transform: translateY(30px); opacity: 0;}
+  100% {transform: translateY(0); opacity: 1;}
+}
+.con2 .inner .header.on {animation: slide-up5 1s ease forwards;}
+
+.con2 .inner .bottom {width: 100%;}
+.con2 .inner .bottom .list {margin-bottom: 60px; transform: translateY(60px); transition: all 1s ease;}
+
+@keyframes slide-up6 {
+  0% {transform: translateY(30px); opacity: 0;}
+  100% {transform: translateY(0); opacity: 1;}
+}
+.con2 .inner .bottom .list.on {animation: slide-up6 1.5s ease forwards;}
+
+/* 게이지바 */
+.con2 .inner .bottom .list .tit {position: relative; padding-top: 50px;}
+.con2 .inner .bottom .list .tit:after {content: ''; width: 100%; height: 1px; background: #aaa;  left: 0; top: 0; animation: none; position: absolute;}
+
+@keyframes bar1 {
+    0% {width: 0;}
+    100% {width: 100%;}
+}
+.con2 .inner .bottom .list.motion .tit:after {width: 100%; animation: bar1 3s forwards; /* forwards: 애니메이션 마지막 상태 유지 */}
+
+  /* 제목 영역 */
+.con2 .inner .bottom .list .tit, .con2 .inner .bottom .list .con {display: flex; justify-content: space-between; align-items: center;}
+
+.con2 .inner .bottom .list .tit {display: flex; justify-content: space-between; align-items: flex-start;}
+.con2 .inner .bottom .list:last-child .tit {margin-bottom: 40px;}
+.con2 .inner .bottom .list .tit h2 {font-size: 45px;}
+.con2 .inner .bottom .list .tit p {font-size: 17px; line-height: 1.6; margin-top: 10px; min-width: 740px; letter-spacing: -0.17; font-weight: normal;}
+
+  /* 콘텐츠 영역 */
+.con2 .inner .bottom .list .con a {font-size: 18px; margin: 320px 20px 0 0 ;align-self: flex-start;}
+.con2 .inner .bottom .list .con a span {margin-left: 3px; font-weight: bold; font-size: 16px; }
+.con2 .inner .bottom .list .con img {width: 744px; height: auto; object-fit: cover;}
+
+@keyframes bounceX {
+    0% {transform: translateX(0);}
+    50% {transform: translateX(6px);}
+    100% {transform: translateX(0);}
+}
+.con2 .inner .bottom .list .con a:hover .icon {display: inline-block; animation: bounceX linear 1.3s 0s infinite;}
+
+/* 마지막 UL bar */
+@keyframes bar2 {
+    0% {width: 0;}
+    100% {width: 100%;}
+}
+.con2 .inner .bottom .list:last-child .con {position: relative; padding-bottom: 60px;}
+.con2 .inner .bottom .list:last-child.motion .con:after {content: ''; position: absolute; left: 0; bottom: 0; height: 1px; background: #aaa; width: 0; animation: bar2 5s forwards;}
+
+/* con3 */
+.con3 {padding: 0 80px; transform: translateY(60px); transition: all 1s ease; opacity: 0;}
+.con3 .inner {width: 90%; margin: 50px auto; padding: 5% 0;}
+.con3 .inner .header {width: 100%; height: 200px;}
+.con3 .inner .header span {color: #c30d23; font-size: 22px;}
+.con3 .inner .header h2 {font-size: 42px; line-height: 60px; letter-spacing: -5px; margin-top: 50px;}
+
+@keyframes slide-up7 {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+.con3.on {animation: slide-up7 1s ease forwards;}
+
+/* news */
+.news {display: flex; background: #f3f3f3; width: 100%; gap: 200px; transform: translateY(60px); transition: all 1s ease; opacity: 0;}
+
+@keyframes slide-up8 {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.news.on {animation: slide-up8 1s ease forwards;}
+
+.news .btn {width: 100px; padding: 80px 5%;}
+.news .btn p {font-size: 24px; margin: 10px 0; color: #999; cursor: pointer;}
+.news .btn p.active {color: #000;}
+
+.slide-wrap {width: 100%; height: 100%; padding: 80px 0;}
+
+/* .news-slide, .notice-slide {display: flex; flex-wrap: nowrap;} */
+/* 슬라이드 아이템 스타일 */
+.news-slide li, .notice-slide li {background: #fff; padding: 50px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); box-sizing: border-box; margin: 0 15px; flex-shrink: 0; /* flexbox에서 크기 축소 방지 */ width: 517px !important; height: 444px !important;}
+
+.news-slide li:hover, .notice-slide li:hover {background: #c30d23; color: #fff;}
+
+/* 안에 텍스트들 */
+.news-slide .date, .notice-slide .date {font-size: 30px; margin-bottom: 130px;}
+.news-slide .title, .notice-slide .title {font-size: 26px; line-height: 1.4; margin-bottom: 40px;}
+.news-slide .text, .notice-slide .text {font-size: 16px; line-height: 1.6; color: #7d7d7d;}
+
+/* btn */
+
+
+
+/* con4 */
+.con4 {padding: 0 80px; transform: translateY(60px); transition: all 1s ease; opacity: 0;}
+
+@keyframes slide-up9 {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.con4.on {animation: slide-up9 1s ease forwards;}
+
+.con4 .inner {width: 88%; margin: 0 auto; padding: 10% 0 0;}
+.con4 .inner .list {width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between;}
+.con4 .inner .list li {width: 23%; height: 360px; border-radius: 20px; overflow: hidden; margin-bottom: 30px;}
+.con4 .inner .list li img {width: 100%;  transition: all 1.2s;}
+
+
+.con4 .inner .list li h3 {color: #c30d23; font-size: 22px;}
+.con4 .inner .list li h2 {font-size: 42px; line-height: 60px; margin: 40px 0 70px 0;}
+.con4 .inner .list li p {font-size: 15px;}
+
+.con4 .inner .list li p span {margin-left: 4px; width: 25px; height: 25px; font-weight: bold;}
+
+.con4 .inner .list li:nth-child(3) {opacity: 0;}
+.con4 .inner .list li:nth-child(6) {opacity: 0;}
+
+.con4 .inner .list li:nth-child(2) img:hover {transform: scale(1.1); transition: all 1.2s;}
+.con4 .inner .list li:nth-child(4) img:hover {transform: scale(1.1); transition: all 1.2s;}
+.con4 .inner .list li:nth-child(5) img:hover {transform: scale(1.1); transition: all 1.2s;}
+.con4 .inner .list li:nth-child(7) img:hover {transform: scale(1.1); transition: all 1.2s;}
+.con4 .inner .list li:nth-child(8) img:hover {transform: scale(1.1); transition: all 1.2s;}
+
+/* 가로 방향 동동 애니메이션 */
+@keyframes bounceX2 {
+    0% {transform: translateX(0);}
+    50% {transform: translateX(6px);}
+    100% {transform: translateX(0);}
+}
+.con4 .inner .list li p .icon {display: inline-block;}
+.con4 .inner .list li p:hover .icon {animation: bounceX2 linear 1.3s infinite;}
+
+
+/* footer */
+footer {width: 100%; height: 750px; background: #111; padding: 0 80px;}
+footer .inner {width: 90%; margin: 0 auto; padding: 5% 0; color: #fff;}
+footer .inner .footerTit {width: 100%; height: 200px; font-size: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); margin-bottom: 50px;}
+
+footer .inner .Box {width: 100%; height: 400PX; display: flex; justify-content: space-between;}
+footer .inner .Box .Boxleft {width: 50%;}
+
+footer .inner .Box .Boxleft p {margin-top: 120px; color: rgba(255, 255, 255, 0.3);}
+footer .inner .Box .Boxleft .left1, footer .inner .Box .Boxleft .left2 {display: flex;}
+footer .inner .Box .Boxleft .left1 li {padding: 20px 0; margin-right: 50px;}
+footer .inner .Box .Boxright .right li {padding: 20px 0;}
+
+footer .inner .Box .Boxleft .left2 li{margin-right: 40px;}
+footer .inner .Box .Boxleft .left2 li:nth-child(2){margin-right: 50px;}
+
+footer .inner .Box .Boxleft .left1 li h3, footer .inner .Box .Boxleft .left2 li h3, footer .inner .Box .Boxright .right li h3 {font-size: 20px; margin-bottom: 20px;}
+footer .inner .Box .Boxleft .left1 li span, footer .inner .Box .Boxleft .left2 li span, footer .inner .Box .Boxright .right li span {font-size: 15px; color: rgba(255, 255, 255, 0.6);}
+
+footer .inner .Box .Boxright {width: 38%;}
+footer .inner .Box .Boxright .right {display: flex; justify-content: space-between;}
+
+/* family 부분 */
+footer .inner .Box .Boxright .bottom {position: relative; width: 60%; height: 200px; margin: 20px 230px; padding: 20px 0; transition: height 0.3s;}
+footer .inner .Box .Boxright .bottom p {background: #242424; height: 70px; font-size: 18px; border-radius: 10px; box-sizing: border-box; padding: 20px 25px; cursor: pointer; margin-bottom: 10px; color: #fff; position: relative; z-index: 3; border: 1px solid transparent;}
+footer .inner .Box .Boxright .bottom p.active {border: 1px solid #fff; z-index: 3;}
+footer .inner .Box .Boxright .bottom p span {position: absolute; top: 25px; right: 35px;}
+
+/* 가족 사이트 링크 기본 숨김 */
+footer .inner .Box .Boxright .bottom .family-links {display: none;list-style: none;background: #242424;border-radius: 10px; position: absolute; top: 85px; left: 0; width: 100%; padding: 15px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid #333; z-index: 2;}
+footer .inner .Box .Boxright .bottom .family-links li {padding: 12px 25px;}
+footer .inner .Box .Boxright .bottom .family-links li a {color: #aaa; text-decoration: none; display: block; padding: 8px 10px; border-radius: 5px;}
+footer .inner .Box .Boxright .bottom .family-links li a:hover {color: #fff;}
+
+footer .inner .Box .Boxright .bottom .img {width: 105px; height: 50px; position: absolute; right: 0; bottom: -25px; z-index: 1;}
+footer .inner .Box .Boxright .bottom .img img {width: 100%;}
+
+/* responsive */
+/* 1440px*/
+@media screen and (max-width:1440px){
+    .pc {display: block;}
+    .mo {display: none;}
+
+    header .innerHeader {margin: 35px 23px;}
+    header .innerHeader nav .gnb {width: 90%;}
+    header .innerHeader .tnb {opacity: 0;}
+    .con1 .inner {width: 97%;}
+    .con1 h3 {margin: 100px 45px; font-size: 45px;}
+    .contents {height: auto;}
+    .contents .inner {width: 70%;}
+    .contents .inner .top .left {left: -20%;}
+    .contents .inner .top .right {width: 42%;}
+    .contents .inner .bottom {left: 3%; width: 45%;}
+    .con2 {padding: 30px;}
+    .con2 .inner {width: 100%;}
+    .con2 .inner .header {margin: 100px 0 -50px;}
+    .con2 .inner .header h2 {line-height: 50px; letter-spacing: normal;}
+    .con4 {padding: 0;}
+    .news .btn {margin: 70px 30px; padding: 0;}
+    .news-slide li, .notice-slide li {width: 430px !important;}
+    .news-slide .date, .notice-slide .date {margin-bottom: 115px;}
+    footer {padding: 0; height: 730px;}
+    footer .inner {width: 95%;}
+    footer .inner .footerTit {height: 160px; margin-bottom: 35px; font-size: 47px;}
+    footer .inner .Box .Boxleft {width: 75%;}
+    footer .inner .Box .Boxleft p {margin-top: 140px; font-size: 13px;}
+    footer .inner .Box .Boxleft .left2 li {margin-right: 10px;}
+    footer .inner .Box .Boxleft .left2 li:nth-child(2) {margin-right: 20px;}
+    footer .inner .Box .Boxleft .left1 li, footer .inner .Box .Boxright .right li {margin-right: 20px;}
+    footer .inner .Box .Boxright {width: 55%;}
+    footer .inner .Box .Boxright .bottom {width: 60%; margin: 40px 200px;}
+    footer .inner .Box .Boxright .bottom .img {height: 60px;}
+}
+
+/* 1024px */
+@media screen and (max-width:1024px){
+    .pc {display: none;}
+    .mo {display: block;}
+
+    .A {display: block;} /* footer */
+    .B {display: none;} /* footer */
+    
+    .visual ul li .txt h3 {font-size: 70px;}
+    .con1 .inner .bottom {flex-direction: column; height: auto; gap: 170px;}
+    .con1 .inner .bottom .right {flex-direction: column; gap: 80px;}
+    .con1 h3 {margin: 60px 15px;}
+
+    .contents .inner .top {display: block; margin-bottom: 40px;}
+    .contents .left, .contents .right {width: 100%;}
+    .contents .inner .bottom {display: none; /* 모바일에서는 탭 숨김 */}
+
+    .contents .inner {width: 95%;}
+    .contents .inner .top .left {width: 70%; height: 400px; margin: 60px 0; padding: 50px 0; left: -55px;}
+    .contents .inner .top .left .num {font-size: 180px; margin: 50px;}
+    .contents .inner .top .left .title {top: 67%;}
+    .contents .inner .top .left .title p {font-size: 17px; letter-spacing: normal;}
+    .contents .inner .top .right {width: 100%; height: auto;}
+    .contents .right img {width: 100%; height: auto;}
+    .contents .inner .top .right:last-child {padding-bottom: 50px;}
+    
+  
+    .con2 .inner .bottom .list .tit {flex-direction: column; gap: 20px;}
+    .con2 .inner .bottom .list .tit, .con2 .inner .bottom .list .con {display: block;}
+    .con2 .inner .bottom .list .con img {width: 100%;}
+    .con2 .inner .bottom .list .tit h2 {margin-bottom: 30px;}
+    .con2 .inner .bottom .list .tit p {margin-bottom: 30px;}
+    
+    .con3 {padding: 0;}
+    .con3 .inner {margin: 100px auto;}
+    .con3 .inner .header h2 {font-size: 45px; letter-spacing: normal;}
+    .news {flex-direction: column; gap: 0; display: block; padding: 0 20px;}
+    .news .btn {display: flex; margin: 0; padding: 70px 0 0;}
+    .news .btn p {margin: 10px 20px;}
+    .news-slide li, .notice-slide li {width: 490px !important;}
+
+    .con4 {width: 100%;}
+    .con4 .inner {width: 95%;}
+    
+    .con4 .inner .list li:nth-child(3) {opacity: 1;}
+
+    .con4 .inner .txt {margin: 15px 15px 50px;}
+    .con4 .inner .txt h3 {color: #c30d23; font-size: 20px; padding-bottom: 45px;}
+    .con4 .inner .txt h2 {font-size: 45px; padding-bottom: 60px;}
+    .con4 .inner .txt p {font-size: 18px;}
+    .con4 .inner .txt p .icon {font-size: 14px; font-weight: bold; margin-left: 5px;}
+    .con4 .inner .list {margin-bottom: 100px;}
+    .con4 .inner .list li {width: 50%; height: 50%; padding: 15px; margin-bottom: 0;}
+
+    footer .inner .footerTit {font-size: 40px; margin: 20px 0; line-height: 60px;}
+    footer .inner .Box .Boxleft {width: 50%;}
+    footer .inner .Box .Boxleft .left1 li span, footer .inner .Box .Boxleft .left2 li span, footer .inner .Box .Boxright .right li span {font-size: 13px;}
+    footer .inner .Box .Boxleft .left1, footer .inner .Box .Boxleft .left2 {margin-bottom: 30px;}
+    footer .inner .Box .Boxright {width: 46%;}
+    footer .inner .Box .Boxright .bottom {width: 70%; margin: 40px 120px;}
+    
+
+}
+
+/* 768px ~ 501px */
+@media screen and (max-width:768px){
+    .A {display: none;} /* footer */ 
+    .B {display: block;} /* footer */
+
+    .visual ul li .txt h3 {font-size: 45px; margin: 40px 0;}
+    .visual ul li .txt a {font-size: 15px;}
+    .banner {margin: 60px auto;}
+    .banner p {font-size: 100px;}
+    .banner img {width: 25%;}
+    .con1 .inner .bottom .right {gap: 40px;}
+    .con1 .bottom .right span {font-size: 15px;}
+    .con1 .bottom .right h2 {font-size: 20px; line-height: 30px;}
+    .con1 h3 {font-size: 28px;}
+    .con1 .bottom {padding: 0;}
+
+    .contents .inner .top .left {margin: -40px 0;}
+    .contents .inner .top .left .num {font-size: 70px; margin: 50px;}
+    .contents .inner .top .left .title {top: 40%;}
+    .contents .inner .top .left .title h3 {font-size: 25px;}
+    .contents .inner .top .left .title p {font-size: 14px;}
+    .contents .inner .top .right {margin: 0;}
+    .contents .inner .top .right:last-child {padding-bottom: 50px;}
+
+
+    .con2 .inner .header {flex-direction: column;}
+    .con2 .inner .header span {margin-bottom: 30px; font-size: 15px;}
+    .con2 .inner .header h2 {font-size: 25px; line-height: 35px;}
+    .con2 .inner .bottom .list .tit h2 {font-size: 28px;}
+    .con2 .inner .bottom .list .tit p {font-size: 14px;}
+    .con3 .inner {margin: 0; padding: 5% 20px;}
+    .con3 .inner .header span {font-size: 15px;}
+    .con3 .inner .header h2 {font-size: 26px; line-height: 40px;}
+    .news .btn {padding: 35px 0 0;}
+    .news .btn p {margin: 10px; font-size: 18px;}
+    .news-slide li, .notice-slide li {width: 384px !important; height: 300px !important;}
+    .news-slide .date, .notice-slide .date {font-size: 25px; margin-bottom: 50px;}
+    .news-slide .title, .notice-slide .title {font-size: 18px;}
+    .news-slide .text, .notice-slide .text {font-size: 14px;}
+    .con4 .inner .txt {margin: 0 15px 50px;}
+    .slide-wrap {padding: 50px 0;}
+
+    .B {height: auto;}
+    .B .inner {}
+    .B .inner .footerTit {font-size: 22px; line-height: 35px; margin: 0; height: 100px;}
+    .B .inner .footerTxt {height: 100%; display: flex; flex-direction: column; gap: 35px; padding: 45px 20px 0;}
+    .B .inner .footerTxt>div {display: flex; flex-direction: column; gap: 10px;}
+    .B .inner .footerTxt .tit {display: flex; flex-direction: column; gap: 14px;}
+    .B .inner .footerTxt .tit b {font-size: 12px; color: rgba(255, 255, 255, 0.6);}
+    .B .inner .footerTxt .tit span {font-size: 12px; color: rgba(255, 255, 255, 0.6);}
+    .B .inner .footerTxt .txt {font-size: 12px; color: rgba(255, 255, 255, 0.6);}
+    .B .inner .footerTxt .txt b {color: #fff;}
+    
+    .B .bottom {
+        position: relative;
+        width: 50%;
+        height: auto;
+        margin: 0 20px;
+        padding: 20px 0 70px;
+        transition: height 0.3s;
+
+      }
+      
+      /* FAMILY SITE 버튼 */
+      .B .bottom p {
+        background: #242424;
+        width: 336px;
+
+        font-size: 16px;
+        border-radius: 10px;
+        box-sizing: border-box;
+        padding: 20px 25px;
+        cursor: pointer;
+        margin-bottom: 50px;
+        color: #fff;
+        position: relative;
+        z-index: 3;
+        border: 1px solid transparent;
+      }
+      .B .bottom p.active {
+        border: 1px solid #fff;
+        z-index: 3;
+      }
+      .B .bottom p span {
+        position: absolute;
+        top: 22px;
+        right: 35px;
+      }
+      
+      /* FAMILY LINKS 드롭다운 */
+      .B .bottom .family-links {
+        display: none;
+        list-style: none;
+        background: #242424;
+        border-radius: 10px;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 88%;
+        padding: 5px 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border: 1px solid #333;
+        z-index: 2;
+      }
+      .B .bottom .family-links li {
+        padding: 12px 25px;
+      }
+      .B .bottom .family-links li a {
+        color: #aaa;
+        text-decoration: none;
+        display: block;
+        padding: 8px 10px;
+        border-radius: 5px;
+      }
+      .B .bottom .family-links li a:hover {
+        color: #fff;
+      }
+      
+      /* 하단 로고 이미지 */
+      .B .bottom .img {
+        width: 105px;
+        height: 50px;
+
+        right: 0;
+        bottom: -25px;
+        z-index: 1;
+      }
+      .B .bottom .img img {
+        width: 100%;
+      }
+      .B .bottom h3 {color: #fff; font-size: 12px; color: rgba(255, 255, 255, 0.3);}
+      
+}
